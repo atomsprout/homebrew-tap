@@ -1,6 +1,6 @@
 cask "analyze-anything-desktop" do
-  version "0.1.1"
-  sha256 "c3a6be7614755ffa31fc28b1fe46230388b1b3884d148c0dc6047ba3f2b79371"
+  version "0.2.7"
+  sha256 "b241fd7bcca6c17da087b36f7e6466c3ff9bab5b63fbe56bf53c48672958292a"
 
   url "https://github.com/atomsprout/analyze-anything/releases/download/v#{version}/Analyze-Anything-#{version}-arm64.dmg"
   name "Analyze Anything"
@@ -27,7 +27,8 @@ cask "analyze-anything-desktop" do
 
   caveats <<~EOS
     Open Analyze Anything from /Applications and drop a file or folder on its window.
-    The input is only read, never run or installed, and nothing is sent anywhere.
+    Analysis works offline without a key. Open AI settings (optional) on the home
+    page to enable lookup for unknown formats. Lookup shares only file extensions.
 
     Past reports are kept in ~/Library/Application Support/com.atomsprout.analyze-anything
     (reports only, never the analyzed files). Uninstalling leaves them; `brew uninstall

@@ -1,8 +1,8 @@
 class AnalyzeAnything < Formula
   desc "Analyze any app package, installer or file into an evidence-backed report"
   homepage "https://github.com/atomsprout/analyze-anything"
-  url "https://github.com/atomsprout/analyze-anything/releases/download/v0.1.1/analyze-anything-0.1.1-aarch64-apple-darwin.tar.gz"
-  sha256 "63faccc4b5acb70d5857c8ddb8d79a4789fb7a8f2425715e396f42aff3569e00"
+  url "https://github.com/atomsprout/analyze-anything/releases/download/v0.2.7/analyze-anything-0.2.7-aarch64-apple-darwin.tar.gz"
+  sha256 "b0b32716a1565201b7aae0ff96cc9466a940357fd0dc778123bfa4beeca68310"
   license "Apache-2.0"
 
   livecheck do
@@ -25,9 +25,9 @@ class AnalyzeAnything < Formula
         analyze-anything <file or folder>
       The report is written to <name>.report in the current folder. `aaaa` is the same command.
 
-      An AI reading of the report is optional and off until you set it up:
-        analyze-anything ai claude        # or: api, codex, ollama
-        analyze-anything <file> --ai
+      File analysis works offline without a key. For optional unknown-format lookup:
+        analyze-anything setup
+      Run with --offline to skip the lookups for one analysis.
 
       The desktop app is a separate cask:
         brew install --cask atomsprout/tap/analyze-anything-desktop

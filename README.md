@@ -78,3 +78,26 @@ The program calls itself `aa`; Homebrew installs it as `analyze-anything` becaus
 Upgrade with `brew upgrade atomsprout/tap/analyze-anything` and `brew upgrade --cask atomsprout/tap/analyze-anything-desktop`; the desktop app does not update itself. The desktop app keeps past reports (never the analyzed files) in `~/Library/Application Support/com.atomsprout.analyze-anything`; `brew uninstall --zap --cask atomsprout/tap/analyze-anything-desktop` removes them with the app.
 
 Usage, known limits and feedback: [Analyze Anything release repository](https://github.com/atomsprout/analyze-anything-release).
+
+## Install Diffgloss
+
+Explainability-first code review for AI-written diffs: every hunk ends up `explained` (with checked `file:line` citations), `collapsed` (mechanical noise) or `unexplained` (surfaced first, with a clarifying question). The command-line tool and the desktop app are installed separately and neither needs the other.
+
+```sh
+brew tap atomsprout/tap
+brew install atomsprout/tap/diffgloss                  # the command: diffgloss
+brew install --cask atomsprout/tap/diffgloss-desktop   # the desktop app
+```
+
+The formula builds the CLI from the tagged source release and runs it on Homebrew's `node`; it needs no API key for `diffgloss inspect` or `diffgloss eval`. The cask installs the disk image from [atomsprout/diffgloss releases](https://github.com/atomsprout/diffgloss/releases) for Apple silicon or Intel and pins the exact SHA-256.
+
+The desktop app is not yet signed with a Developer ID or notarized, so macOS blocks its first launch: open it once from `/Applications`, then choose **Open Anyway** in System Settings → Privacy & Security.
+
+```sh
+diffgloss ui                       # interactive review workbench for the current repository
+diffgloss inspect HEAD~1..HEAD     # deterministic pass, no LLM
+```
+
+Upgrade with `brew upgrade atomsprout/tap/diffgloss` and `brew upgrade --cask atomsprout/tap/diffgloss-desktop`. `brew uninstall --zap --cask atomsprout/tap/diffgloss-desktop` also removes the app's settings and caches.
+
+Usage, known limits and feedback: [Diffgloss repository](https://github.com/atomsprout/diffgloss).
